@@ -6,9 +6,11 @@
 
 Record what a person sees and every input they make on one clock, then turn it into training data for imitation learning, world models and other agent research.
 
+[![Release](https://img.shields.io/github/v/release/EriciusX/MilliCap)](https://github.com/EriciusX/MilliCap/releases/latest)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 ![Platform: Windows 10/11](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-0078D6)
 ![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-3776AB)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24835176.svg)](https://doi.org/10.5281/zenodo.24835176)
 
 **English** · [简体中文](README.zh-CN.md)
 
@@ -250,6 +252,7 @@ If MilliCap helps your research, please cite it:
   author = {Xue, Chenghao},
   title  = {{MilliCap}: Millisecond-Synchronized Keyboard, Mouse and Screen Recording on Windows},
   year   = {2026},
+  doi    = {10.5281/zenodo.24835176},
   url    = {https://github.com/EriciusX/MilliCap}
 }
 ```

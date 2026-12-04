@@ -6,9 +6,11 @@
 
 把人看到的画面和每一次输入记录在同一个时钟上，再转成模仿学习、世界模型等智能体研究用的训练数据。
 
+[![Release](https://img.shields.io/github/v/release/EriciusX/MilliCap)](https://github.com/EriciusX/MilliCap/releases/latest)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 ![Platform: Windows 10/11](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-0078D6)
 ![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-3776AB)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24835176.svg)](https://doi.org/10.5281/zenodo.24835176)
 
 [English](README.md) · **简体中文**
 
@@ -249,6 +251,7 @@ MilliCap 是一个研究工具，按“现状”提供，不附带任何形式�
   author = {Xue, Chenghao},
   title  = {{MilliCap}: Millisecond-Synchronized Keyboard, Mouse and Screen Recording on Windows},
   year   = {2026},
+  doi    = {10.5281/zenodo.24835176},
   url    = {https://github.com/EriciusX/MilliCap}
 }
 ```
