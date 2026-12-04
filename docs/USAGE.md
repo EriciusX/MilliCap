@@ -32,7 +32,7 @@ You also need:
 
 ### Desktop app
 
-Double-click `MilliCap.bat`, or run `python -m ui.app`.
+Double-click `MilliCap.bat`, or run `python -m ui.app`. The launcher uses `.venv` (or `venv`) in the project folder if there is one, otherwise the `python` on `PATH`; a conda environment is not picked up, so start it from an activated prompt instead. If the app cannot start, the error stays on screen.
 
 The Record page lists the open windows, minimized ones included, and one "Entire screen" entry per monitor. The list is read again each time you open it. Pick one, check the preview, and optionally use **Select…** to record only part of it; the box is remembered per window.
 

@@ -31,15 +31,13 @@ MilliCap was built for this case:
 
 ## Highlights
 
-| | |
-|---|---|
-| ⏱️ **Sub-millisecond input timestamps** | ~±0.1 ms jitter between the OS receiving an input and MilliCap stamping it |
-| 🎯 **Calibrated frame alignment** | 1.1–1.9 ms residual (σ) after removing the fixed display offset |
-| 🖼️ **Window capture without stalls** | Windows Graphics Capture on a native thread; records the window even when covered |
-| 🎞️ **Compact, crash-safe video** | HEVC/H.264 (NVENC or x264) in segments; only new frames are stored |
-| 🧪 **Validation built in** | Per-session checks for gaps, duplicates, clock drift and corruption |
-| 🧰 **Generic export** | Every frame paired with its raw input (JSONL), latency compensation and filters; no fixed action format. MCAP packing for sharing |
-| 🖥️ **Desktop app** | Pick a window, box-select a region, start/stop with one key, browse and validate sessions |
+- ⏱️ **Sub-millisecond input timestamps**: ~±0.1 ms jitter between the OS receiving an input and MilliCap stamping it
+- 🎯 **Calibrated frame alignment**: 1.1–1.9 ms residual (σ) after removing the fixed display offset
+- 🖼️ **Window capture without stalls**: Windows Graphics Capture on a native thread; records the window even when covered
+- 🎞️ **Compact, crash-safe video**: HEVC/H.264 (NVENC or x264) in segments; only new frames are stored
+- 🧪 **Validation built in**: Per-session checks for gaps, duplicates, clock drift and corruption
+- 🧰 **Generic export**: Every frame paired with its raw input (JSONL), latency compensation and filters; no fixed action format. MCAP packing for sharing
+- 🖥️ **Desktop app**: Pick a window or the whole screen, box-select a region, start/stop with one key, browse and validate sessions
 
 ## Measured accuracy
 
