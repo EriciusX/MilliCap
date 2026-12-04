@@ -682,7 +682,7 @@ class RecordPage(ctk.CTkFrame):
         self.encoder.set(p.get("encoder", "CPU · x264"))
         self.backend = field(body, "键鼠采集方式",
                              lambda m: ctk.CTkSegmentedButton(m, values=list(INPUT_BACKENDS), **seg_kw),
-                             hint_key=("Raw Input 免驱动，但 Win11 下鼠标移动约 8 ms 一条；Interception 需驱动，1 ms 精度，可回放",)
+                             hint_key=("Raw Input 免驱动，但 Win11 下鼠标移动约 8 ms 一条；Interception 需驱动，1 ms 精度",)
                              + (() if interception_driver_ok() else ("未检测到 Interception 驱动：安装后重启电脑才能选",)))
         self.backend.set(p.get("input_backend") if p.get("input_backend") in INPUT_BACKENDS
                          else self._param_backend())
@@ -744,8 +744,8 @@ class RecordPage(ctk.CTkFrame):
         self.keep_repeat = bind_text(ctk.CTkSwitch(self.adv, text="", font=font(13), progress_color=ACCENT,
                                                    command=self._save_settings), lambda: tr("记录长按产生的重复按下"))
         self.keep_repeat.pack(anchor="w", padx=10, pady=(10, 0))
-        self._hints.append((self.keep_repeat, ("带 repeat 标记，不影响训练标签；回放时用于复现长按",)))
-        Tooltip(self.keep_repeat, tr("带 repeat 标记，不影响训练标签；回放时用于复现长按"))
+        self._hints.append((self.keep_repeat, ("带 repeat 标记，不影响训练标签",)))
+        Tooltip(self.keep_repeat, tr("带 repeat 标记，不影响训练标签"))
         if p.get("keep_repeat", True):
             self.keep_repeat.select()
         out = ctk.CTkFrame(self.adv, fg_color="transparent")

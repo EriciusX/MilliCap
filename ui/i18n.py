@@ -134,8 +134,8 @@ EN = {
     "录制中不能切换语言": "Stop recording before changing the language",
     # settings
     "键鼠采集方式": "Input capture",
-    "Raw Input 免驱动，但 Win11 下鼠标移动约 8 ms 一条；Interception 需驱动，1 ms 精度，可回放":
-        "Raw Input: no driver, but mouse moves only every ~8 ms on Win 11. Interception: driver, 1 ms, replay",
+    "Raw Input 免驱动，但 Win11 下鼠标移动约 8 ms 一条；Interception 需驱动，1 ms 精度":
+        "Raw Input: no driver, but mouse moves only every ~8 ms on Win 11. Interception: driver, 1 ms",
     "高级设置": "Advanced",
     "未检测到 Interception 驱动：安装后重启电脑才能选": "Interception driver not found: install it and restart Windows to use it",
     "窗口已最小化，开始录制时会自动还原": "The window is minimized; it is restored when recording starts",
@@ -149,8 +149,8 @@ EN = {
     "分段长度（分钟）": "Segment length (minutes)",
     "每段一个视频文件；中途崩溃最多只影响当前这一段": "One video file per segment; a crash affects only the open segment",
     "记录长按产生的重复按下": "Log key auto-repeat while a key is held",
-    "带 repeat 标记，不影响训练标签；回放时用于复现长按":
-        "Marked with \"repeat\"; training labels are unaffected, replay uses them to reproduce held keys",
+    "带 repeat 标记，不影响训练标签":
+        "Marked with \"repeat\"; training labels are unaffected",
     "更改…": "Change…",
     # export dialog
     "动作时间偏移 (offset)": "Action time offset",

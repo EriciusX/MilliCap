@@ -196,7 +196,7 @@ def build_parser():
 
 
 def default_out(session_dir: Path) -> Path:
-    """<recordings>/packed, keeping the game folder: recordings/osu/session_x -> recordings/packed/osu."""
+    """<recordings>/packed, keeping the game folder: recordings/cs2/session_x -> recordings/packed/cs2."""
     session_dir = Path(session_dir).resolve()
     game = load_meta(session_dir).get("game")
     if game and session_dir.parent.name == game:

@@ -108,7 +108,7 @@ for step in iter_steps("recordings/cs2/session_A"):   # 自动应用延迟偏移
 
 ### 4. 校准（可选，每套显示器配置做一次）
 
-导出时会补偿“输入”和“显示该输入的画面”之间的固定延迟。没有校准时按显示器刷新率估算；要在你的机器上实测，在桌面应用里打开 **Sessions → Calibrate**，按三步操作（打开校准窗口、录制 1–3 分钟、分析）。报告保存在 `calibration/`；之后每次导出会自动选用与录制时刷新率和采集后端匹配的最新报告，找不到匹配时会在输出和 `export_meta.json` 里提示。需要 `pip install pygame`。命令行步骤见[完整指南](docs/USAGE.md#calibrate)。
+导出时会补偿“输入”和“显示该输入的画面”之间的固定延迟。没有校准时按显示器刷新率估算；要在你的机器上实测，在桌面应用里打开 **Sessions → Calibrate**，按三步操作（打开校准窗口、录制 1–3 分钟、分析）。报告保存在 `calibration/`；之后每次导出会自动选用与录制时刷新率和采集后端匹配的最新报告，找不到匹配时会在输出和 `export_meta.json` 里提示。需要 `pip install pygame`。命令行步骤见[完整指南（英文）](docs/USAGE.md#calibrate)。
 
 ## 录制内容
 
@@ -174,7 +174,7 @@ python -m tools.export --session recordings/cs2/session_X --out exports/session_
 | `--drop-key-repeat`、`--drop-duplicates`、`--stride k` | 关 | 去掉系统自动重复、去掉没变化的帧，或每 k 帧取一帧 |
 | `--images [--crop x,y,w,h] [--size WxH]` | 关 | 同时写出 `frames/<frame_id>.png`；否则按 id 从会话视频里解码 |
 
-全部选项见[完整指南](docs/USAGE.md)。
+全部选项见[完整指南（英文）](docs/USAGE.md)。
 
 ## 配置
 

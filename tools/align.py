@@ -16,7 +16,7 @@ How the raw events of a window become an action (key states, mouse bins, timesta
 to you. tools/export.py writes these steps to steps.jsonl.
 
     from tools.align import iter_steps
-    for step in iter_steps("recordings/osu/session_X"):
+    for step in iter_steps("recordings/cs2/session_X"):
         step["frame"]          # frame record (segment, segment_frame_id, global_frame_id, ...)
         step["t_frame_ns"]     # frame time
         step["win_start_ns"], step["win_end_ns"]

@@ -19,7 +19,7 @@ frames can avoid spanning the gap. Frames are referenced by id by default; decod
 videos (tools.session_io) or pass --images.
 
 Usage:
-  python -m tools.export --session recordings/osu/session_X --out exports/session_X
+  python -m tools.export --session recordings/cs2/session_X --out exports/session_X
 """
 import argparse
 import json

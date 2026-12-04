@@ -77,7 +77,7 @@ def _slug(text: str, limit: int = 48) -> str:
 
 
 def process_name(hwnd) -> str:
-    """Executable of the window's process ("osu!.exe"), or "" when it cannot be read."""
+    """Executable of the window's process ("cs2.exe"), or "" when it cannot be read."""
     try:
         import psutil
         import win32process
@@ -90,7 +90,7 @@ def process_name(hwnd) -> str:
 
 def game_folder(exe: str) -> str:
     """Folder for all recordings of one program: the executable's name as a lowercase slug
-    ("osu!.exe" -> "osu", "cs2.exe" -> "cs2")."""
+    ("cs2.exe" -> "cs2")."""
     stem = exe[:-4] if exe.lower().endswith(".exe") else exe
     return _slug(stem).lower()
 
