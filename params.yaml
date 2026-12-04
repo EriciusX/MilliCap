@@ -1,0 +1,70 @@
+path:
+  data_root: "./recordings/"
+  group_by_game: true   # <data_root>/<program>/session_..., e.g. recordings/cs2/ for cs2.exe
+
+screen:
+  fps: 20
+  queue_size: 256
+  flush_timeout_s: 10
+  stats_interval_s: 5
+  window_title: ""        # substring of the window title; empty = choose interactively
+  monitor: 0              # record a whole monitor instead of a window (1 = first); 0 = off
+  capture_area: "client"  # "client" = game area only, "window" = include title bar/borders
+  backend: "wgc"          # "wgc" = Windows Graphics Capture (keeps input timestamps exact) | "d3dshot" (legacy)
+  select_region: false    # true: after choosing the window, drag a box on a preview to record only that part
+  crop: null              # [x, y, w, h] inside the captured area; the box you drew is printed so you can paste it here
+  cursor_capture: true    # wgc: draw the mouse cursor into the frames
+  wgc_min_interval_ms: 1  # wgc: minimum time between delivered frames
+  window_poll_s: 1.0      # re-read the window rect this often (moves/resizes)
+  stale_warn_s: 2.0       # warn when no new frame was presented for this long
+  write_duplicates: false # false = store only ticks with a new image; skipped ticks are counted in the next
+                          # frame (dup_ticks_before) and export fills them back in on a fixed grid
+
+recording:
+  mode: "video_segments"  # the only mode
+  backend: "ffmpeg"       # "ffmpeg" (recommended) | "opencv" (legacy mp4v)
+  ffmpeg_path: ""         # empty = ffmpeg on PATH
+  encoder: "hevc_nvenc"   # hevc_nvenc (NVIDIA, smallest) | h264_nvenc | libx264 (CPU, any GPU) | ffv1 (lossless)
+  quality: 18             # CRF for x264, CQ for nvenc
+  gop: 0                  # keyframe interval in frames; 0 = one per second (= fps)
+  pix_fmt: "yuv420p"
+  container: "mkv"        # mkv or mp4 (fragmented); both survive a crash
+  segment_frames: 6000    # cut segments by frame count (6000 = 5 min @ 20fps); 0 = use segment_seconds
+  segment_seconds: 300
+  hash_segments: true     # sha256 of each finished segment in its manifest
+  codec: "mp4v"           # only for backend: opencv (ignored with ffmpeg)
+  strict_mode: false      # false = drop and mark frames when the queue is full, keep recording
+
+input:
+  sim_input: true          # Interception: forward each stroke as a re-injected copy (true) or as the original (false); both reach the game
+  log: true
+  mouse_queue_size: 50000
+  keyboard_queue_size: 50000
+  flush_interval_s: 0.5
+  flush_timeout_s: 30
+  mouse_log_name: "mouse_log.jsonl"
+  keyboard_log_name: "keyboard_log.jsonl"
+  inactivity_timeout: 0     # EXPERIMENTAL, leave 0. >0: after this many seconds without your input, start REPLAYING
+                            # the recorded input into the game (see Replay below) until you touch a key/mouse again
+  stop_key: "f4"            # key that stops recording (not passed to the game): f1-f12, scrolllock, insert, home, end, pageup, pagedown
+  start_key: "f3"           # after the window is chosen, recording waits for this key; t0 = its key press. Never logged,
+                            # not passed to the game (Interception). "" = start right away. Same as stop_key = toggle
+  backend: interception    # interception (driver, can also replay) | rawinput (no driver, record only)
+  drop_key_repeat: false    # true: leave OS auto-repeat key-downs out of the log (otherwise they carry "repeat": true)
+  native_loop: off          # off: Python loop (default; as accurate in calibration v4) | auto: native thread in
+                            # interceptions/bin/millicap_input.dll if you built it (sh native/build.sh); else falls back to off
+  focus_log: true           # also write input/focus_log.jsonl (when the recorded window is in front); export skips unfocused frames
+  separate_process: true    # capture input in its own process so screen capture cannot delay its timestamps
+  process_priority: high    # input process priority on Windows: normal | above_normal | high
+  guard_enabled: true       # separate process ends the input capture if the input loop hangs
+  guard_timeout_ms: 1500    # how long the input loop may be silent before that happens
+  debug_hang_after_s: 0     # >0: deliberately hang the input loop after N s to test the guard
+
+  # Replay (experimental): re-inject a recorded session's input with its original timing
+  replay_source: "json"   # recorded input logs
+  replay_log_path: ""     # input/ dir of a past session to replay; empty = this session
+
+watchdog:
+  enabled: true
+  heartbeat_interval_s: 5
+  min_free_disk_gb: 50

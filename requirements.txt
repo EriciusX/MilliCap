@@ -1,0 +1,17 @@
+interception-python == 1.13.5
+opencv-python
+numpy
+PyYAML
+Pillow
+pywin32
+psutil
+windows-capture == 2.0.1
+customtkinter       # GUI (ui/app.py)
+mcap                # packed sessions (tools/pack_session.py)
+zstandard           # MCAP zstd chunks
+
+
+# optional: calibration app (tools/calibration)
+pygame
+# optional: legacy capture backend (screen.backend: d3dshot); pins an old comtypes
+# ./libs/D3DShot/.

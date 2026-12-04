@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software
+title: "MilliCap: Millisecond-Synchronized Keyboard, Mouse and Screen Recording on Windows"
+authors:
+  - family-names: Xue
+    given-names: Chenghao
+repository-code: "https://github.com/EriciusX/MilliCap"
+license: MIT
