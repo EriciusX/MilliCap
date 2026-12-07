@@ -1,0 +1,346 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 475" width="960" height="475" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+<style>
+  :root{--fg:#1f2328;--muted:#59636e;--grid:#d1d9e0;--frame:#0969da;--frameFill:#ddf4ff;
+        --mouse:#8250df;--key:#1a7f37;--click:#cf222e;--win:#fff8c5;--winEdge:#d4a72c;--bad:#bc4c00;--panel:#f6f8fa}
+  @media (prefers-color-scheme: dark){
+    :root{--fg:#e6edf3;--muted:#9198a1;--grid:#3d444d;--frame:#4493f8;--frameFill:#0d2a4a;
+          --mouse:#ab7df8;--key:#3fb950;--click:#f85149;--win:#3a2e05;--winEdge:#bb8009;--bad:#f0883e;--panel:#151b23}
+  }
+  text{fill:var(--fg)}
+  .lbl{font-size:15px;font-weight:600}
+  .sm{font-size:12px;fill:var(--muted)}
+  .note{font-size:13px;fill:var(--muted)}
+</style>
+<text class="lbl" x="20" y="58">画面</text>
+<text class="lbl" x="20" y="106">鼠标</text>
+<text class="lbl" x="20" y="150">键盘</text>
+<line x1="150" y1="114" x2="930" y2="114" stroke="var(--grid)"/>
+<line x1="150" y1="158" x2="930" y2="158" stroke="var(--grid)"/>
+<rect x="183.6" y="20" width="80" height="44" rx="4" fill="var(--frameFill)" stroke="var(--frame)" stroke-width="1.5"/>
+<circle cx="207.6" cy="44.2" r="7" fill="none" stroke="var(--frame)" stroke-width="1.5"/>
+<line x1="196.6" y1="44.2" x2="218.6" y2="44.2" stroke="var(--frame)" stroke-width="1.2"/>
+<line x1="207.6" y1="33.2" x2="207.6" y2="55.2" stroke="var(--frame)" stroke-width="1.2"/>
+<text class="sm" x="187.6" y="16">帧 0</text>
+<line x1="191.6" y1="64" x2="191.6" y2="186" stroke="var(--frame)" stroke-width="1.5"/>
+<text x="187.6" y="220" font-size="13" fill="var(--frame)" font-style="italic">T₀</text>
+<rect x="445.2" y="20" width="80" height="44" rx="4" fill="var(--frameFill)" stroke="var(--frame)" stroke-width="1.5"/>
+<circle cx="489.2" cy="37.6" r="7" fill="none" stroke="var(--frame)" stroke-width="1.5"/>
+<line x1="478.2" y1="37.6" x2="500.2" y2="37.6" stroke="var(--frame)" stroke-width="1.2"/>
+<line x1="489.2" y1="26.6" x2="489.2" y2="48.6" stroke="var(--frame)" stroke-width="1.2"/>
+<text class="sm" x="449.2" y="16">帧 1</text>
+<line x1="453.2" y1="64" x2="453.2" y2="186" stroke="var(--frame)" stroke-width="1.5"/>
+<text x="449.2" y="220" font-size="13" fill="var(--frame)" font-style="italic">T₁</text>
+<rect x="704.1" y="20" width="80" height="44" rx="4" fill="var(--frameFill)" stroke="var(--frame)" stroke-width="1.5"/>
+<circle cx="766.5" cy="47.3" r="7" fill="none" stroke="var(--frame)" stroke-width="1.5"/>
+<line x1="755.5" y1="47.3" x2="777.5" y2="47.3" stroke="var(--frame)" stroke-width="1.2"/>
+<line x1="766.5" y1="36.3" x2="766.5" y2="58.3" stroke="var(--frame)" stroke-width="1.2"/>
+<text class="sm" x="708.1" y="16">帧 2</text>
+<line x1="712.1" y1="64" x2="712.1" y2="186" stroke="var(--frame)" stroke-width="1.5"/>
+<text x="708.1" y="220" font-size="13" fill="var(--frame)" font-style="italic">T₂</text>
+<line x1="222.8" y1="114" x2="222.8" y2="108.0" stroke="var(--mouse)" stroke-width="1.6"/>
+<line x1="228.0" y1="114" x2="228.0" y2="106.1" stroke="var(--mouse)" stroke-width="1.6"/>
+<line x1="233.2" y1="114" x2="233.2" y2="104.2" stroke="var(--mouse)" stroke-width="1.6"/>
+<line x1="238.4" y1="114" x2="238.4" y2="102.3" stroke="var(--mouse)" stroke-width="1.6"/>
+<line x1="243.6" y1="114" x2="243.6" y2="100.5" stroke="var(--mouse)" stroke-width="1.6"/>
+<line x1="248.8" y1="114" x2="248.8" y2="98.7" stroke="var(--mouse)" stroke-width="1.6"/>
+<line x1="254.0" y1="114" x2="254.0" y2="97.0" stroke="var(--mouse)" stroke-width="1.6"/>
+<line x1="259.2" y1="114" x2="259.2" y2="95.4" stroke="var(--mouse)" stroke-width="1.6"/>
+<line x1="264.4" y1="114" x2="264.4" y2="93.9" stroke="var(--mouse)" stroke-width="1.6"/>
+<line x1="269.6" y1="114" x2="269.6" y2="92.4" stroke="var(--mouse)" stroke-width="1.6"/>
+<line x1="274.8" y1="114" x2="274.8" y2="91.1" stroke="var(--mouse)" stroke-width="1.6"/>
+<line x1="280.0" y1="114" x2="280.0" y2="90.0" stroke="var(--mouse)" stroke-width="1.6"/>
+<line x1="285.2" y1="114" x2="285.2" y2="88.9" stroke="var(--mouse)" stroke-width="1.6"/>
+<line x1="290.4" y1="114" x2="290.4" y2="88.1" stroke="var(--mouse)" stroke-width="1.6"/>
+<line x1="295.6" y1="114" x2="295.6" y2="87.3" stroke="var(--mouse)" stroke-width="1.6"/>
+<line x1="300.8" y1="114" x2="300.8" y2="86.7" stroke="var(--mouse)" stroke-width="1.6"/>
+<line x1="306.0" y1="114" x2="306.0" y2="86.3" stroke="var(--mouse)" stroke-width="1.6"/>
+<line x1="311.2" y1="114" x2="311.2" y2="86.1" stroke="var(--mouse)" stroke-width="1.6"/>
+<line x1="316.4" y1="114" x2="316.4" y2="86.0" stroke="var(--mouse)" stroke-width="1.6"/>
+<line x1="321.6" y1="114" x2="321.6" y2="86.1" stroke="var(--mouse)" stroke-width="1.6"/>
+<line x1="326.8" y1="114" x2="326.8" y2="86.3" stroke="var(--mouse)" stroke-width="1.6"/>
+<line x1="332.0" y1="114" x2="332.0" y2="86.7" stroke="var(--mouse)" stroke-width="1.6"/>
+<line x1="337.2" y1="114" x2="337.2" y2="87.3" stroke="var(--mouse)" stroke-width="1.6"/>
+<line x1="342.4" y1="114" x2="342.4" y2="88.1" stroke="var(--mouse)" stroke-width="1.6"/>
+<line x1="347.6" y1="114" x2="347.6" y2="88.9" stroke="var(--mouse)" stroke-width="1.6"/>
+<line x1="352.8" y1="114" x2="352.8" y2="90.0" stroke="var(--mouse)" stroke-width="1.6"/>
+<line x1="358.0" y1="114" x2="358.0" y2="91.1" stroke="var(--mouse)" stroke-width="1.6"/>
+<line x1="363.2" y1="114" x2="363.2" y2="92.4" stroke="var(--mouse)" stroke-width="1.6"/>
+<line x1="368.4" y1="114" x2="368.4" y2="93.9" stroke="var(--mouse)" stroke-width="1.6"/>
+<line x1="373.6" y1="114" x2="373.6" y2="95.4" stroke="var(--mouse)" stroke-width="1.6"/>
+<line x1="378.8" y1="114" x2="378.8" y2="97.0" stroke="var(--mouse)" stroke-width="1.6"/>
+<line x1="384.0" y1="114" x2="384.0" y2="98.7" stroke="var(--mouse)" stroke-width="1.6"/>
+<line x1="389.2" y1="114" x2="389.2" y2="100.5" stroke="var(--mouse)" stroke-width="1.6"/>
+<line x1="394.4" y1="114" x2="394.4" y2="102.3" stroke="var(--mouse)" stroke-width="1.6"/>
+<line x1="399.6" y1="114" x2="399.6" y2="104.2" stroke="var(--mouse)" stroke-width="1.6"/>
+<line x1="404.8" y1="114" x2="404.8" y2="106.1" stroke="var(--mouse)" stroke-width="1.6"/>
+<line x1="410.0" y1="114" x2="410.0" y2="108.0" stroke="var(--mouse)" stroke-width="1.6"/>
+<line x1="503.6" y1="114" x2="503.6" y2="108.0" stroke="var(--mouse)" stroke-width="1.6"/>
+<line x1="508.8" y1="114" x2="508.8" y2="107.1" stroke="var(--mouse)" stroke-width="1.6"/>
+<line x1="514.0" y1="114" x2="514.0" y2="106.1" stroke="var(--mouse)" stroke-width="1.6"/>
+<line x1="519.2" y1="114" x2="519.2" y2="105.2" stroke="var(--mouse)" stroke-width="1.6"/>
+<line x1="524.4" y1="114" x2="524.4" y2="104.3" stroke="var(--mouse)" stroke-width="1.6"/>
+<line x1="529.6" y1="114" x2="529.6" y2="103.4" stroke="var(--mouse)" stroke-width="1.6"/>
+<line x1="534.8" y1="114" x2="534.8" y2="102.5" stroke="var(--mouse)" stroke-width="1.6"/>
+<line x1="540.0" y1="114" x2="540.0" y2="101.6" stroke="var(--mouse)" stroke-width="1.6"/>
+<line x1="545.2" y1="114" x2="545.2" y2="100.7" stroke="var(--mouse)" stroke-width="1.6"/>
+<line x1="550.4" y1="114" x2="550.4" y2="99.8" stroke="var(--mouse)" stroke-width="1.6"/>
+<line x1="555.6" y1="114" x2="555.6" y2="98.9" stroke="var(--mouse)" stroke-width="1.6"/>
+<line x1="560.8" y1="114" x2="560.8" y2="98.1" stroke="var(--mouse)" stroke-width="1.6"/>
+<line x1="566.0" y1="114" x2="566.0" y2="97.3" stroke="var(--mouse)" stroke-width="1.6"/>
+<line x1="571.2" y1="114" x2="571.2" y2="96.5" stroke="var(--mouse)" stroke-width="1.6"/>
+<line x1="576.4" y1="114" x2="576.4" y2="95.7" stroke="var(--mouse)" stroke-width="1.6"/>
+<line x1="581.6" y1="114" x2="581.6" y2="94.9" stroke="var(--mouse)" stroke-width="1.6"/>
+<line x1="586.8" y1="114" x2="586.8" y2="94.2" stroke="var(--mouse)" stroke-width="1.6"/>
+<line x1="592.0" y1="114" x2="592.0" y2="93.5" stroke="var(--mouse)" stroke-width="1.6"/>
+<line x1="597.2" y1="114" x2="597.2" y2="92.8" stroke="var(--mouse)" stroke-width="1.6"/>
+<line x1="602.4" y1="114" x2="602.4" y2="92.1" stroke="var(--mouse)" stroke-width="1.6"/>
+<line x1="607.6" y1="114" x2="607.6" y2="91.5" stroke="var(--mouse)" stroke-width="1.6"/>
+<line x1="612.8" y1="114" x2="612.8" y2="90.9" stroke="var(--mouse)" stroke-width="1.6"/>
+<line x1="618.0" y1="114" x2="618.0" y2="90.3" stroke="var(--mouse)" stroke-width="1.6"/>
+<line x1="623.2" y1="114" x2="623.2" y2="89.8" stroke="var(--mouse)" stroke-width="1.6"/>
+<line x1="628.4" y1="114" x2="628.4" y2="89.3" stroke="var(--mouse)" stroke-width="1.6"/>
+<line x1="633.6" y1="114" x2="633.6" y2="88.8" stroke="var(--mouse)" stroke-width="1.6"/>
+<line x1="638.8" y1="114" x2="638.8" y2="88.4" stroke="var(--mouse)" stroke-width="1.6"/>
+<line x1="644.0" y1="114" x2="644.0" y2="88.0" stroke="var(--mouse)" stroke-width="1.6"/>
+<line x1="649.2" y1="114" x2="649.2" y2="87.6" stroke="var(--mouse)" stroke-width="1.6"/>
+<line x1="654.4" y1="114" x2="654.4" y2="87.3" stroke="var(--mouse)" stroke-width="1.6"/>
+<line x1="659.6" y1="114" x2="659.6" y2="87.0" stroke="var(--mouse)" stroke-width="1.6"/>
+<line x1="664.8" y1="114" x2="664.8" y2="86.7" stroke="var(--mouse)" stroke-width="1.6"/>
+<line x1="670.0" y1="114" x2="670.0" y2="86.5" stroke="var(--mouse)" stroke-width="1.6"/>
+<line x1="675.2" y1="114" x2="675.2" y2="86.3" stroke="var(--mouse)" stroke-width="1.6"/>
+<line x1="680.4" y1="114" x2="680.4" y2="86.2" stroke="var(--mouse)" stroke-width="1.6"/>
+<line x1="685.6" y1="114" x2="685.6" y2="86.1" stroke="var(--mouse)" stroke-width="1.6"/>
+<line x1="690.8" y1="114" x2="690.8" y2="86.0" stroke="var(--mouse)" stroke-width="1.6"/>
+<line x1="696.0" y1="114" x2="696.0" y2="86.0" stroke="var(--mouse)" stroke-width="1.6"/>
+<line x1="701.2" y1="114" x2="701.2" y2="86.0" stroke="var(--mouse)" stroke-width="1.6"/>
+<line x1="706.4" y1="114" x2="706.4" y2="86.1" stroke="var(--mouse)" stroke-width="1.6"/>
+<line x1="711.6" y1="114" x2="711.6" y2="86.2" stroke="var(--mouse)" stroke-width="1.6"/>
+<line x1="716.8" y1="114" x2="716.8" y2="86.3" stroke="var(--mouse)" stroke-width="1.6"/>
+<line x1="722.0" y1="114" x2="722.0" y2="86.5" stroke="var(--mouse)" stroke-width="1.6"/>
+<line x1="727.2" y1="114" x2="727.2" y2="86.7" stroke="var(--mouse)" stroke-width="1.6"/>
+<line x1="732.4" y1="114" x2="732.4" y2="87.0" stroke="var(--mouse)" stroke-width="1.6"/>
+<line x1="737.6" y1="114" x2="737.6" y2="87.3" stroke="var(--mouse)" stroke-width="1.6"/>
+<line x1="742.8" y1="114" x2="742.8" y2="87.6" stroke="var(--mouse)" stroke-width="1.6"/>
+<line x1="748.0" y1="114" x2="748.0" y2="88.0" stroke="var(--mouse)" stroke-width="1.6"/>
+<line x1="753.2" y1="114" x2="753.2" y2="88.4" stroke="var(--mouse)" stroke-width="1.6"/>
+<line x1="758.4" y1="114" x2="758.4" y2="88.8" stroke="var(--mouse)" stroke-width="1.6"/>
+<line x1="763.6" y1="114" x2="763.6" y2="89.3" stroke="var(--mouse)" stroke-width="1.6"/>
+<line x1="768.8" y1="114" x2="768.8" y2="89.8" stroke="var(--mouse)" stroke-width="1.6"/>
+<line x1="774.0" y1="114" x2="774.0" y2="90.3" stroke="var(--mouse)" stroke-width="1.6"/>
+<line x1="779.2" y1="114" x2="779.2" y2="90.9" stroke="var(--mouse)" stroke-width="1.6"/>
+<line x1="784.4" y1="114" x2="784.4" y2="91.5" stroke="var(--mouse)" stroke-width="1.6"/>
+<line x1="789.6" y1="114" x2="789.6" y2="92.1" stroke="var(--mouse)" stroke-width="1.6"/>
+<line x1="794.8" y1="114" x2="794.8" y2="92.8" stroke="var(--mouse)" stroke-width="1.6"/>
+<line x1="800.0" y1="114" x2="800.0" y2="93.5" stroke="var(--mouse)" stroke-width="1.6"/>
+<line x1="805.2" y1="114" x2="805.2" y2="94.2" stroke="var(--mouse)" stroke-width="1.6"/>
+<line x1="810.4" y1="114" x2="810.4" y2="94.9" stroke="var(--mouse)" stroke-width="1.6"/>
+<line x1="815.6" y1="114" x2="815.6" y2="95.7" stroke="var(--mouse)" stroke-width="1.6"/>
+<line x1="820.8" y1="114" x2="820.8" y2="96.5" stroke="var(--mouse)" stroke-width="1.6"/>
+<line x1="826.0" y1="114" x2="826.0" y2="97.3" stroke="var(--mouse)" stroke-width="1.6"/>
+<line x1="831.2" y1="114" x2="831.2" y2="98.1" stroke="var(--mouse)" stroke-width="1.6"/>
+<line x1="836.4" y1="114" x2="836.4" y2="98.9" stroke="var(--mouse)" stroke-width="1.6"/>
+<line x1="841.6" y1="114" x2="841.6" y2="99.8" stroke="var(--mouse)" stroke-width="1.6"/>
+<line x1="846.8" y1="114" x2="846.8" y2="100.7" stroke="var(--mouse)" stroke-width="1.6"/>
+<line x1="852.0" y1="114" x2="852.0" y2="101.6" stroke="var(--mouse)" stroke-width="1.6"/>
+<line x1="857.2" y1="114" x2="857.2" y2="102.5" stroke="var(--mouse)" stroke-width="1.6"/>
+<line x1="862.4" y1="114" x2="862.4" y2="103.4" stroke="var(--mouse)" stroke-width="1.6"/>
+<line x1="867.6" y1="114" x2="867.6" y2="104.3" stroke="var(--mouse)" stroke-width="1.6"/>
+<line x1="872.8" y1="114" x2="872.8" y2="105.2" stroke="var(--mouse)" stroke-width="1.6"/>
+<line x1="878.0" y1="114" x2="878.0" y2="106.1" stroke="var(--mouse)" stroke-width="1.6"/>
+<line x1="883.2" y1="114" x2="883.2" y2="107.1" stroke="var(--mouse)" stroke-width="1.6"/>
+<line x1="888.4" y1="114" x2="888.4" y2="108.0" stroke="var(--mouse)" stroke-width="1.6"/>
+<line x1="781.3" y1="114" x2="781.3" y2="72" stroke="var(--click)" stroke-width="3"/>
+<text x="786.3" y="80" font-size="12" fill="var(--click)">点击</text>
+<rect x="277.9" y="142" width="377.5" height="14" rx="3" fill="var(--key)" opacity="0.85"/>
+<text x="282.9" y="153" font-size="11" style="fill:#ffffff" font-weight="600">按住 W</text>
+<rect x="533.8" y="122" width="39.0" height="14" rx="3" fill="var(--key)" opacity="0.55"/>
+<text x="576.8" y="133" font-size="11" fill="var(--key)" font-weight="600">空格</text>
+<line x1="150" y1="186" x2="938" y2="186" stroke="var(--fg)" stroke-width="1.3"/>
+<path d="M938 182 L946 186 L938 190 Z" fill="var(--fg)"/>
+<line x1="150.0" y1="186" x2="150.0" y2="191" stroke="var(--fg)"/>
+<text class="sm" x="150.0" y="204" text-anchor="middle">0 ms</text>
+<line x1="202.0" y1="186" x2="202.0" y2="191" stroke="var(--fg)"/>
+<text class="sm" x="202.0" y="204" text-anchor="middle">10 ms</text>
+<line x1="254.0" y1="186" x2="254.0" y2="191" stroke="var(--fg)"/>
+<text class="sm" x="254.0" y="204" text-anchor="middle">20 ms</text>
+<line x1="306.0" y1="186" x2="306.0" y2="191" stroke="var(--fg)"/>
+<text class="sm" x="306.0" y="204" text-anchor="middle">30 ms</text>
+<line x1="358.0" y1="186" x2="358.0" y2="191" stroke="var(--fg)"/>
+<text class="sm" x="358.0" y="204" text-anchor="middle">40 ms</text>
+<line x1="410.0" y1="186" x2="410.0" y2="191" stroke="var(--fg)"/>
+<text class="sm" x="410.0" y="204" text-anchor="middle">50 ms</text>
+<line x1="462.0" y1="186" x2="462.0" y2="191" stroke="var(--fg)"/>
+<text class="sm" x="462.0" y="204" text-anchor="middle">60 ms</text>
+<line x1="514.0" y1="186" x2="514.0" y2="191" stroke="var(--fg)"/>
+<text class="sm" x="514.0" y="204" text-anchor="middle">70 ms</text>
+<line x1="566.0" y1="186" x2="566.0" y2="191" stroke="var(--fg)"/>
+<text class="sm" x="566.0" y="204" text-anchor="middle">80 ms</text>
+<line x1="618.0" y1="186" x2="618.0" y2="191" stroke="var(--fg)"/>
+<text class="sm" x="618.0" y="204" text-anchor="middle">90 ms</text>
+<line x1="670.0" y1="186" x2="670.0" y2="191" stroke="var(--fg)"/>
+<text class="sm" x="670.0" y="204" text-anchor="middle">100 ms</text>
+<line x1="722.0" y1="186" x2="722.0" y2="191" stroke="var(--fg)"/>
+<text class="sm" x="722.0" y="204" text-anchor="middle">110 ms</text>
+<line x1="774.0" y1="186" x2="774.0" y2="191" stroke="var(--fg)"/>
+<text class="sm" x="774.0" y="204" text-anchor="middle">120 ms</text>
+<line x1="826.0" y1="186" x2="826.0" y2="191" stroke="var(--fg)"/>
+<text class="sm" x="826.0" y="204" text-anchor="middle">130 ms</text>
+<line x1="878.0" y1="186" x2="878.0" y2="191" stroke="var(--fg)"/>
+<text class="sm" x="878.0" y="204" text-anchor="middle">140 ms</text>
+<line x1="930.0" y1="186" x2="930.0" y2="191" stroke="var(--fg)"/>
+<text class="sm" x="930.0" y="204" text-anchor="middle">150 ms</text>
+<text class="lbl" x="20" y="191"></text>
+<text class="note" x="930" y="178" text-anchor="end">同一个 QPC 时钟（纳秒）</text>
+<rect x="10" y="235" width="940" height="228" rx="8" fill="var(--panel)" stroke="var(--grid)"/>
+<text class="lbl" x="24" y="261" style="fill:var(--bad)">按帧取整的录制器</text>
+<text class="note" x="240" y="261">输入按帧打包：帧内时序和先后顺序丢失</text>
+<text class="sm" x="140" y="296" text-anchor="end">鼠标</text>
+<line x1="150" y1="299" x2="930" y2="299" stroke="var(--grid)"/>
+<text class="sm" x="140" y="334" text-anchor="end">键盘</text>
+<line x1="150" y1="337" x2="930" y2="337" stroke="var(--grid)"/>
+<line x1="191.6" y1="275" x2="191.6" y2="341" stroke="var(--frame)" stroke-width="1.2" stroke-dasharray="3 3"/>
+<line x1="453.2" y1="275" x2="453.2" y2="341" stroke="var(--frame)" stroke-width="1.2" stroke-dasharray="3 3"/>
+<line x1="712.1" y1="275" x2="712.1" y2="341" stroke="var(--frame)" stroke-width="1.2" stroke-dasharray="3 3"/>
+<rect x="448.2" y="275" width="10" height="24" rx="2" fill="var(--bad)" opacity="0.85"/>
+<text class="sm" x="462.2" y="291">×37</text>
+<rect x="707.1" y="275" width="10" height="24" rx="2" fill="var(--bad)" opacity="0.85"/>
+<text class="sm" x="721.1" y="291">×41</text>
+<text class="sm" x="930" y="291" text-anchor="end">×34 → 帧 3</text>
+<rect x="277.9" y="325" width="377.5" height="11" rx="3" fill="none" stroke="var(--key)" stroke-dasharray="3 2"/>
+<rect x="453.2" y="325" width="259.0" height="11" rx="3" fill="var(--bad)" opacity="0.85"/>
+<path d="M277.9 347 L449.2 347" stroke="var(--bad)" stroke-width="1.5"/>
+<path d="M447.2 343 L453.2 347 L447.2 351 Z" fill="var(--bad)"/>
+<path d="M655.4 347 L708.1 347" stroke="var(--bad)" stroke-width="1.5"/>
+<path d="M706.1 343 L712.1 347 L706.1 351 Z" fill="var(--bad)"/>
+<text class="sm" x="277.9" y="361" style="fill:var(--bad)">按下晚 34 ms、松开晚 11 ms：按住时长 73 ms → 50 ms</text>
+<circle cx="712.1" cy="318" r="4" fill="var(--bad)"/>
+<text x="458.2" y="334" font-size="10" style="fill:#ffffff" font-weight="600">按住 W</text>
+<text x="720.1" y="322" font-size="11" font-weight="600" style="fill:var(--bad)">空格</text>
+<text class="sm" x="722.1" y="361" style="fill:var(--bad)">空格挤进同一帧：按了多久丢了</text>
+<text class="lbl" x="24" y="385" style="fill:var(--mouse)">MilliCap</text>
+<text class="note" x="240" y="385">每条报告保留自己的时间戳（1000 Hz 鼠标 = 每毫秒一条）</text>
+<text class="sm" x="140" y="412" text-anchor="end">鼠标</text>
+<line x1="150" y1="415" x2="930" y2="415" stroke="var(--grid)"/>
+<text class="sm" x="140" y="446" text-anchor="end">键盘</text>
+<line x1="150" y1="449" x2="930" y2="449" stroke="var(--grid)"/>
+<line x1="191.6" y1="391" x2="191.6" y2="453" stroke="var(--frame)" stroke-width="1.2" stroke-dasharray="3 3"/>
+<line x1="453.2" y1="391" x2="453.2" y2="453" stroke="var(--frame)" stroke-width="1.2" stroke-dasharray="3 3"/>
+<line x1="712.1" y1="391" x2="712.1" y2="453" stroke="var(--frame)" stroke-width="1.2" stroke-dasharray="3 3"/>
+<line x1="222.8" y1="415" x2="222.8" y2="399" stroke="var(--mouse)" stroke-width="1.4"/>
+<line x1="228.0" y1="415" x2="228.0" y2="399" stroke="var(--mouse)" stroke-width="1.4"/>
+<line x1="233.2" y1="415" x2="233.2" y2="399" stroke="var(--mouse)" stroke-width="1.4"/>
+<line x1="238.4" y1="415" x2="238.4" y2="399" stroke="var(--mouse)" stroke-width="1.4"/>
+<line x1="243.6" y1="415" x2="243.6" y2="399" stroke="var(--mouse)" stroke-width="1.4"/>
+<line x1="248.8" y1="415" x2="248.8" y2="399" stroke="var(--mouse)" stroke-width="1.4"/>
+<line x1="254.0" y1="415" x2="254.0" y2="399" stroke="var(--mouse)" stroke-width="1.4"/>
+<line x1="259.2" y1="415" x2="259.2" y2="399" stroke="var(--mouse)" stroke-width="1.4"/>
+<line x1="264.4" y1="415" x2="264.4" y2="399" stroke="var(--mouse)" stroke-width="1.4"/>
+<line x1="269.6" y1="415" x2="269.6" y2="399" stroke="var(--mouse)" stroke-width="1.4"/>
+<line x1="274.8" y1="415" x2="274.8" y2="399" stroke="var(--mouse)" stroke-width="1.4"/>
+<line x1="280.0" y1="415" x2="280.0" y2="399" stroke="var(--mouse)" stroke-width="1.4"/>
+<line x1="285.2" y1="415" x2="285.2" y2="399" stroke="var(--mouse)" stroke-width="1.4"/>
+<line x1="290.4" y1="415" x2="290.4" y2="399" stroke="var(--mouse)" stroke-width="1.4"/>
+<line x1="295.6" y1="415" x2="295.6" y2="399" stroke="var(--mouse)" stroke-width="1.4"/>
+<line x1="300.8" y1="415" x2="300.8" y2="399" stroke="var(--mouse)" stroke-width="1.4"/>
+<line x1="306.0" y1="415" x2="306.0" y2="399" stroke="var(--mouse)" stroke-width="1.4"/>
+<line x1="311.2" y1="415" x2="311.2" y2="399" stroke="var(--mouse)" stroke-width="1.4"/>
+<line x1="316.4" y1="415" x2="316.4" y2="399" stroke="var(--mouse)" stroke-width="1.4"/>
+<line x1="321.6" y1="415" x2="321.6" y2="399" stroke="var(--mouse)" stroke-width="1.4"/>
+<line x1="326.8" y1="415" x2="326.8" y2="399" stroke="var(--mouse)" stroke-width="1.4"/>
+<line x1="332.0" y1="415" x2="332.0" y2="399" stroke="var(--mouse)" stroke-width="1.4"/>
+<line x1="337.2" y1="415" x2="337.2" y2="399" stroke="var(--mouse)" stroke-width="1.4"/>
+<line x1="342.4" y1="415" x2="342.4" y2="399" stroke="var(--mouse)" stroke-width="1.4"/>
+<line x1="347.6" y1="415" x2="347.6" y2="399" stroke="var(--mouse)" stroke-width="1.4"/>
+<line x1="352.8" y1="415" x2="352.8" y2="399" stroke="var(--mouse)" stroke-width="1.4"/>
+<line x1="358.0" y1="415" x2="358.0" y2="399" stroke="var(--mouse)" stroke-width="1.4"/>
+<line x1="363.2" y1="415" x2="363.2" y2="399" stroke="var(--mouse)" stroke-width="1.4"/>
+<line x1="368.4" y1="415" x2="368.4" y2="399" stroke="var(--mouse)" stroke-width="1.4"/>
+<line x1="373.6" y1="415" x2="373.6" y2="399" stroke="var(--mouse)" stroke-width="1.4"/>
+<line x1="378.8" y1="415" x2="378.8" y2="399" stroke="var(--mouse)" stroke-width="1.4"/>
+<line x1="384.0" y1="415" x2="384.0" y2="399" stroke="var(--mouse)" stroke-width="1.4"/>
+<line x1="389.2" y1="415" x2="389.2" y2="399" stroke="var(--mouse)" stroke-width="1.4"/>
+<line x1="394.4" y1="415" x2="394.4" y2="399" stroke="var(--mouse)" stroke-width="1.4"/>
+<line x1="399.6" y1="415" x2="399.6" y2="399" stroke="var(--mouse)" stroke-width="1.4"/>
+<line x1="404.8" y1="415" x2="404.8" y2="399" stroke="var(--mouse)" stroke-width="1.4"/>
+<line x1="410.0" y1="415" x2="410.0" y2="399" stroke="var(--mouse)" stroke-width="1.4"/>
+<line x1="503.6" y1="415" x2="503.6" y2="399" stroke="var(--mouse)" stroke-width="1.4"/>
+<line x1="508.8" y1="415" x2="508.8" y2="399" stroke="var(--mouse)" stroke-width="1.4"/>
+<line x1="514.0" y1="415" x2="514.0" y2="399" stroke="var(--mouse)" stroke-width="1.4"/>
+<line x1="519.2" y1="415" x2="519.2" y2="399" stroke="var(--mouse)" stroke-width="1.4"/>
+<line x1="524.4" y1="415" x2="524.4" y2="399" stroke="var(--mouse)" stroke-width="1.4"/>
+<line x1="529.6" y1="415" x2="529.6" y2="399" stroke="var(--mouse)" stroke-width="1.4"/>
+<line x1="534.8" y1="415" x2="534.8" y2="399" stroke="var(--mouse)" stroke-width="1.4"/>
+<line x1="540.0" y1="415" x2="540.0" y2="399" stroke="var(--mouse)" stroke-width="1.4"/>
+<line x1="545.2" y1="415" x2="545.2" y2="399" stroke="var(--mouse)" stroke-width="1.4"/>
+<line x1="550.4" y1="415" x2="550.4" y2="399" stroke="var(--mouse)" stroke-width="1.4"/>
+<line x1="555.6" y1="415" x2="555.6" y2="399" stroke="var(--mouse)" stroke-width="1.4"/>
+<line x1="560.8" y1="415" x2="560.8" y2="399" stroke="var(--mouse)" stroke-width="1.4"/>
+<line x1="566.0" y1="415" x2="566.0" y2="399" stroke="var(--mouse)" stroke-width="1.4"/>
+<line x1="571.2" y1="415" x2="571.2" y2="399" stroke="var(--mouse)" stroke-width="1.4"/>
+<line x1="576.4" y1="415" x2="576.4" y2="399" stroke="var(--mouse)" stroke-width="1.4"/>
+<line x1="581.6" y1="415" x2="581.6" y2="399" stroke="var(--mouse)" stroke-width="1.4"/>
+<line x1="586.8" y1="415" x2="586.8" y2="399" stroke="var(--mouse)" stroke-width="1.4"/>
+<line x1="592.0" y1="415" x2="592.0" y2="399" stroke="var(--mouse)" stroke-width="1.4"/>
+<line x1="597.2" y1="415" x2="597.2" y2="399" stroke="var(--mouse)" stroke-width="1.4"/>
+<line x1="602.4" y1="415" x2="602.4" y2="399" stroke="var(--mouse)" stroke-width="1.4"/>
+<line x1="607.6" y1="415" x2="607.6" y2="399" stroke="var(--mouse)" stroke-width="1.4"/>
+<line x1="612.8" y1="415" x2="612.8" y2="399" stroke="var(--mouse)" stroke-width="1.4"/>
+<line x1="618.0" y1="415" x2="618.0" y2="399" stroke="var(--mouse)" stroke-width="1.4"/>
+<line x1="623.2" y1="415" x2="623.2" y2="399" stroke="var(--mouse)" stroke-width="1.4"/>
+<line x1="628.4" y1="415" x2="628.4" y2="399" stroke="var(--mouse)" stroke-width="1.4"/>
+<line x1="633.6" y1="415" x2="633.6" y2="399" stroke="var(--mouse)" stroke-width="1.4"/>
+<line x1="638.8" y1="415" x2="638.8" y2="399" stroke="var(--mouse)" stroke-width="1.4"/>
+<line x1="644.0" y1="415" x2="644.0" y2="399" stroke="var(--mouse)" stroke-width="1.4"/>
+<line x1="649.2" y1="415" x2="649.2" y2="399" stroke="var(--mouse)" stroke-width="1.4"/>
+<line x1="654.4" y1="415" x2="654.4" y2="399" stroke="var(--mouse)" stroke-width="1.4"/>
+<line x1="659.6" y1="415" x2="659.6" y2="399" stroke="var(--mouse)" stroke-width="1.4"/>
+<line x1="664.8" y1="415" x2="664.8" y2="399" stroke="var(--mouse)" stroke-width="1.4"/>
+<line x1="670.0" y1="415" x2="670.0" y2="399" stroke="var(--mouse)" stroke-width="1.4"/>
+<line x1="675.2" y1="415" x2="675.2" y2="399" stroke="var(--mouse)" stroke-width="1.4"/>
+<line x1="680.4" y1="415" x2="680.4" y2="399" stroke="var(--mouse)" stroke-width="1.4"/>
+<line x1="685.6" y1="415" x2="685.6" y2="399" stroke="var(--mouse)" stroke-width="1.4"/>
+<line x1="690.8" y1="415" x2="690.8" y2="399" stroke="var(--mouse)" stroke-width="1.4"/>
+<line x1="696.0" y1="415" x2="696.0" y2="399" stroke="var(--mouse)" stroke-width="1.4"/>
+<line x1="701.2" y1="415" x2="701.2" y2="399" stroke="var(--mouse)" stroke-width="1.4"/>
+<line x1="706.4" y1="415" x2="706.4" y2="399" stroke="var(--mouse)" stroke-width="1.4"/>
+<line x1="711.6" y1="415" x2="711.6" y2="399" stroke="var(--mouse)" stroke-width="1.4"/>
+<line x1="716.8" y1="415" x2="716.8" y2="399" stroke="var(--mouse)" stroke-width="1.4"/>
+<line x1="722.0" y1="415" x2="722.0" y2="399" stroke="var(--mouse)" stroke-width="1.4"/>
+<line x1="727.2" y1="415" x2="727.2" y2="399" stroke="var(--mouse)" stroke-width="1.4"/>
+<line x1="732.4" y1="415" x2="732.4" y2="399" stroke="var(--mouse)" stroke-width="1.4"/>
+<line x1="737.6" y1="415" x2="737.6" y2="399" stroke="var(--mouse)" stroke-width="1.4"/>
+<line x1="742.8" y1="415" x2="742.8" y2="399" stroke="var(--mouse)" stroke-width="1.4"/>
+<line x1="748.0" y1="415" x2="748.0" y2="399" stroke="var(--mouse)" stroke-width="1.4"/>
+<line x1="753.2" y1="415" x2="753.2" y2="399" stroke="var(--mouse)" stroke-width="1.4"/>
+<line x1="758.4" y1="415" x2="758.4" y2="399" stroke="var(--mouse)" stroke-width="1.4"/>
+<line x1="763.6" y1="415" x2="763.6" y2="399" stroke="var(--mouse)" stroke-width="1.4"/>
+<line x1="768.8" y1="415" x2="768.8" y2="399" stroke="var(--mouse)" stroke-width="1.4"/>
+<line x1="774.0" y1="415" x2="774.0" y2="399" stroke="var(--mouse)" stroke-width="1.4"/>
+<line x1="779.2" y1="415" x2="779.2" y2="399" stroke="var(--mouse)" stroke-width="1.4"/>
+<line x1="784.4" y1="415" x2="784.4" y2="399" stroke="var(--mouse)" stroke-width="1.4"/>
+<line x1="789.6" y1="415" x2="789.6" y2="399" stroke="var(--mouse)" stroke-width="1.4"/>
+<line x1="794.8" y1="415" x2="794.8" y2="399" stroke="var(--mouse)" stroke-width="1.4"/>
+<line x1="800.0" y1="415" x2="800.0" y2="399" stroke="var(--mouse)" stroke-width="1.4"/>
+<line x1="805.2" y1="415" x2="805.2" y2="399" stroke="var(--mouse)" stroke-width="1.4"/>
+<line x1="810.4" y1="415" x2="810.4" y2="399" stroke="var(--mouse)" stroke-width="1.4"/>
+<line x1="815.6" y1="415" x2="815.6" y2="399" stroke="var(--mouse)" stroke-width="1.4"/>
+<line x1="820.8" y1="415" x2="820.8" y2="399" stroke="var(--mouse)" stroke-width="1.4"/>
+<line x1="826.0" y1="415" x2="826.0" y2="399" stroke="var(--mouse)" stroke-width="1.4"/>
+<line x1="831.2" y1="415" x2="831.2" y2="399" stroke="var(--mouse)" stroke-width="1.4"/>
+<line x1="836.4" y1="415" x2="836.4" y2="399" stroke="var(--mouse)" stroke-width="1.4"/>
+<line x1="841.6" y1="415" x2="841.6" y2="399" stroke="var(--mouse)" stroke-width="1.4"/>
+<line x1="846.8" y1="415" x2="846.8" y2="399" stroke="var(--mouse)" stroke-width="1.4"/>
+<line x1="852.0" y1="415" x2="852.0" y2="399" stroke="var(--mouse)" stroke-width="1.4"/>
+<line x1="857.2" y1="415" x2="857.2" y2="399" stroke="var(--mouse)" stroke-width="1.4"/>
+<line x1="862.4" y1="415" x2="862.4" y2="399" stroke="var(--mouse)" stroke-width="1.4"/>
+<line x1="867.6" y1="415" x2="867.6" y2="399" stroke="var(--mouse)" stroke-width="1.4"/>
+<line x1="872.8" y1="415" x2="872.8" y2="399" stroke="var(--mouse)" stroke-width="1.4"/>
+<line x1="878.0" y1="415" x2="878.0" y2="399" stroke="var(--mouse)" stroke-width="1.4"/>
+<line x1="883.2" y1="415" x2="883.2" y2="399" stroke="var(--mouse)" stroke-width="1.4"/>
+<line x1="888.4" y1="415" x2="888.4" y2="399" stroke="var(--mouse)" stroke-width="1.4"/>
+<line x1="781.3" y1="415" x2="781.3" y2="393" stroke="var(--click)" stroke-width="3"/>
+<rect x="277.9" y="437" width="377.5" height="11" rx="3" fill="var(--key)" opacity="0.85"/>
+<rect x="533.8" y="425" width="39.0" height="9" rx="3" fill="var(--key)" opacity="0.55"/>
+<text x="282.9" y="446" font-size="10" style="fill:#ffffff" font-weight="600">按住 W</text>
+<text x="576.8" y="433" font-size="11" font-weight="600" style="fill:var(--key)">空格</text>
+</svg>

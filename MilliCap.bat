@@ -28,7 +28,7 @@ exit /b 0
 
 :nopython
 echo Python was not found: no .venv\Scripts\python.exe here and no python on PATH.
-echo Install Python 3.10+ or create the venv first (see docs\USAGE.md).
+echo Install Python 3.11+ or create the venv first (see docs\USAGE.md).
 goto :hold
 
 :failed

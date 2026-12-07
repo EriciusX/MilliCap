@@ -9,7 +9,7 @@ Record what a person sees and every input they make on one clock, then turn it i
 [![Release](https://img.shields.io/github/v/release/EriciusX/MilliCap)](https://github.com/EriciusX/MilliCap/releases/latest)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 ![Platform: Windows 10/11](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-0078D6)
-![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-3776AB)
+![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-3776AB)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24835176.svg)](https://doi.org/10.5281/zenodo.24835176)
 
 **English** · [简体中文](README.zh-CN.md)
@@ -20,26 +20,27 @@ Record what a person sees and every input they make on one clock, then turn it i
 
 ---
 
+<p align="center"><img src="docs/assets/timeline.svg" alt="MilliCap timeline" width="100%"></p>
+<p align="center"><sub><em>Illustrative example: frame-rounded recording vs. MilliCap's raw timestamps.</em></sub></p>
+
 ## Why MilliCap
 
 A key press or mouse movement usually lands between two video frames. Most gameplay recorders store screen and input on separate clocks, or round every input to the nearest frame, and never measure how far the two drift apart. That is fine for slow tasks but not for games where timing windows are about one frame wide (rhythm games, shooters, platformers).
 
 MilliCap was built for this case:
 
-- **One clock for everything.** Frames, keyboard, mouse and window focus are all stamped with QPC nanoseconds (`time.perf_counter_ns()`).
+- **One clock for everything.** Frames, keyboard, mouse and focus are all stamped in QPC nanoseconds.
 - **Raw input, not resampled input.** Through the [Interception](https://github.com/oblitum/Interception) driver, every mouse report is kept, at the mouse's own rate (1000 Hz mice give 1 ms intervals).
 - **Measured, not assumed.** A calibration app and analysis script measure the input-to-frame alignment on your own machine, and the export uses the measured offset.
 - **Safe to leave running.** Input is captured in its own process with a dead-man switch, so a crash or hang can never leave you without a keyboard or mouse.
 
 ## Highlights
 
-- ⏱️ **Sub-millisecond input timestamps**: ~±0.1 ms jitter between the OS receiving an input and MilliCap stamping it
-- 🎯 **Calibrated frame alignment**: 1.1–1.9 ms residual (σ) after removing the fixed display offset
-- 🖼️ **Window capture without stalls**: Windows Graphics Capture on a native thread; records the window even when covered
+- 🖼️ **Stall-free window capture**: Windows Graphics Capture on a native thread, even when covered
 - 🎞️ **Compact, crash-safe video**: HEVC/H.264 (NVENC or x264) in segments; only new frames are stored
 - 🧪 **Validation built in**: Per-session checks for gaps, duplicates, clock drift and corruption
-- 🧰 **Generic export**: Every frame paired with its raw input (JSONL), latency compensation and filters; no fixed action format. MCAP packing for sharing
-- 🖥️ **Desktop app**: Pick a window or the whole screen, box-select a region, start/stop with one key, browse and validate sessions
+- 🧰 **Export to any format**: Frames paired with their raw input and latency-compensated; JSONL built in, other formats in a few lines. MCAP packing for sharing
+- 🖥️ **Desktop app**: Pick a window or screen, box-select a region, start/stop with one key, validate sessions
 
 ## Measured accuracy
 
@@ -47,9 +48,9 @@ Measured with the included calibration protocol (Windows 11, 180 Hz monitor, win
 
 | Metric | Result |
 |---|---|
-| Mouse event interval (1000 Hz mouse, continuous movement) | median 1.000 ms, p1 0.91 ms, <300 µs intervals 0–0.017% |
+| Mouse event interval (1000 Hz, moving) | median 1.000 ms, p1 0.91 ms, <300 µs intervals 0–0.017% |
 | Input timestamp jitter | ~±0.1 ms |
-| Input–frame alignment residual after fixed offset | σ 1.1–1.9 ms, p95 2–4.6 ms |
+| Input–frame residual after fixed offset | σ 1.1–1.9 ms, p95 2–4.6 ms |
 | Fixed frame offset (windowed, 180 Hz) | ~7 ms, measured and compensated at export |
 
 How it compares with a recorder that reads input through a background Raw Input window (such as ocap), measured with the same protocol:
@@ -57,10 +58,10 @@ How it compares with a recorder that reads input through a background Raw Input 
 | | MilliCap (Interception) | Raw Input in background |
 |---|---|---|
 | Mouse event rate | full device rate (~1000 Hz) | throttled by Windows 11 to ~100–126 Hz |
-| Batched (merged) mouse events | ~0% | ~10% of intervals < 300 µs |
+| Merged mouse events | ~0% | ~10% of intervals < 300 µs |
 | Frame offset | measured and compensated | ocap: ~4–5 ms, not recorded |
 
-**Not measured yet:** absolute accuracy against a physical ground truth (e.g. a microcontroller pressing keys) and stability over very long sessions. Recording through Interception adds about 1 ms of input latency to the game.
+**Not measured yet:** absolute accuracy against a physical ground truth (e.g. a microcontroller pressing keys) and stability over very long sessions. Interception adds about 1 ms of input latency.
 
 ## Quick start
 
@@ -79,7 +80,7 @@ You also need:
   install-interception.exe /install
   ```
   Then reboot. Don't want a driver? Use `input.backend: rawinput` instead, with the limitations shown above.
-- **[ffmpeg](https://ffmpeg.org/download.html)** on `PATH`. The default encoder is `hevc_nvenc` (NVIDIA GPU); set `recording.encoder: libx264` otherwise.
+- **[ffmpeg](https://ffmpeg.org/download.html)** on `PATH`. Default encoder `hevc_nvenc` (NVIDIA); otherwise `recording.encoder: libx264`.
 
 ### 2. Record
 
@@ -110,7 +111,7 @@ for step in iter_steps("recordings/cs2/session_A"):   # latency offset applied a
 
 ### 4. Calibrate (optional, once per monitor setup)
 
-The export compensates the fixed delay between an input and the frame that shows it. Without a calibration it estimates the delay from the refresh rate; to measure it on your machine, open **Sessions → Calibrate** in the desktop app and follow the three steps (open the calibration window, record it for 1–3 minutes, analyze). The report is stored in `calibration/`; every export then picks the newest report measured at the recording's refresh rate and capture backend, and warns (in the output and `export_meta.json`) when none matches. Needs `pip install pygame`. Command-line steps are in the [guide](docs/USAGE.md#calibrate).
+The export compensates the fixed delay between an input and the frame that shows it, estimated from the refresh rate unless you calibrate. To measure it on your machine, open **Sessions → Calibrate** in the desktop app and follow the three steps (needs `pip install pygame`); details in the [guide](docs/USAGE.md#calibrate).
 
 ## What a recording contains
 
@@ -140,10 +141,10 @@ MilliCap does not decide what an "action" is. Every game and model wants somethi
 
 | Tool | What it does |
 |---|---|
-| `tools.export` | Writes every frame with the raw input that belongs to it to `steps.jsonl`, plus optional PNG frames |
-| `tools.align` | The same pairing as a Python iterator (`iter_steps`), if you would rather not write files |
+| `tools.export` | Writes each frame with its raw input to `steps.jsonl` (optional PNGs) |
+| `tools.align` | The same pairing as a Python iterator (`iter_steps`), without writing files |
 | `tools.session_io` | Loads a recorded or packed session: frames, events, metadata |
-| `tools.validate_session` | Checks the raw layer, and an export if given (no event lost, duplicated or put in the wrong window) |
+| `tools.validate_session` | Checks the raw layer and an optional export (nothing lost, duplicated or misplaced) |
 | `tools.pack_session` | Joins segments and packs all events into one MCAP file for sharing |
 | `tools.calibration` | Calibration app + analysis: frame age, input latency, alignment residual. Also converts ocap recordings for a side-by-side comparison |
 
@@ -163,20 +164,7 @@ python -m tools.export --session recordings/cs2/session_X --out exports/session_
    {"type": "mouse", "t_ns": 17795084882, "seq": 911, "x": 0, "y": 0, "button_flags": 1, "dt_ns": 44337087}]}
 ```
 
-Every setting used is saved next to it in `export_meta.json`. The options are plain filters, so the same recording can be exported several ways:
-
-| Option | Default | Meaning |
-|---|---|---|
-| `--window next\|prev` | `next` | Frame *i* gets the input until frame *i+1*, or the input since frame *i−1* |
-| `--offset-ms` | `auto` | Latency offset: the calibration report, else estimated from the refresh rate; a number overrides, `0` disables |
-| `--calibration` | `auto` | Newest matching report in `calibration/`; or a path; or `none`. The choice and any mismatch warning go to `export_meta.json` |
-| `--grid-fps` | `auto` | Resample to a fixed time grid; `0` = one step per stored frame |
-| `--skip-unfocused` | on | Leave out time when the game window was not in front (`run` changes at each gap) |
-| `--devices` | `keyboard,mouse` | Keep only some devices |
-| `--drop-key-repeat`, `--drop-duplicates`, `--stride k` | off | Drop OS auto-repeat, unchanged frames, or keep every k-th frame |
-| `--images [--crop x,y,w,h] [--size WxH]` | off | Also write `frames/<frame_id>.png`; otherwise decode frames from the session videos by id |
-
-See the [full guide](docs/USAGE.md) for every option.
+Every setting used is saved next to it in `export_meta.json`. The options (input window, latency offset, calibration report, fixed time grid, focus and device filters, PNG frames) are plain filters, so the same recording can be exported several ways; see the [guide](docs/USAGE.md#export) for all of them.
 
 ## Configuration
 
@@ -185,46 +173,39 @@ Everything lives in [`params.yaml`](params.yaml). The settings people change mos
 | Key | Default | Meaning |
 |---|---|---|
 | `screen.fps` | `20` | Capture rate |
-| `screen.select_region` | `false` | Draw a box on a preview to record only part of the window |
-| `screen.monitor` | `0` | Record a whole monitor (1 = first) instead of a window; `0` = off |
+| `screen.select_region` | `false` | Draw a box to record only part of the window |
+| `screen.monitor` | `0` | Record a whole monitor (1 = first); `0` = off |
 | `recording.encoder` | `hevc_nvenc` | `h264_nvenc`, `libx264` (CPU) or `ffv1` (lossless) |
 | `input.backend` | `interception` | or `rawinput` (no driver, record only) |
 | `input.start_key` / `stop_key` | `f3` / `f4` | Start and stop keys |
 | `watchdog.min_free_disk_gb` | `50` | Stop recording before the disk fills up |
 
-## Safety
+## FAQ
 
-All keyboard and mouse input passes through the recorder while it runs, so MilliCap is built to fail open:
-
-- Input runs in its own process; a guard process ends it if the input loop is silent for 1.5 s, and Windows then returns input to normal.
-- Every received stroke is forwarded, even during shutdown, so keys never get stuck.
-- The stop key always works, and the Interception filter is removed first on exit.
-
-> ⚠️ **Anti-cheat:** some anti-cheat systems flag the Interception driver. Use MilliCap with offline or single-player games, or switch to the `rawinput` backend. See the [Disclaimer](#disclaimer).
-
-## Tests
-
-The offline tests run without Windows or real hardware (synthetic sessions and a fake driver):
-
-```bash
-python -m tests.test_pipeline        # synthetic session -> export -> validation
-python -m tests.test_calibration     # calibration strip through H.264 and the analysis
-python -m tests.test_interceptor_safety  # fake driver: input is always forwarded, never stuck
-```
-
+- **Can I use it without installing a driver?** Yes: set `input.backend: rawinput`, which needs no driver or administrator rights. Windows 11 then sends mouse movement to the background window only about every 8 ms, and the stop key also reaches the game; calibrate to check if that is accurate enough.
+- **No NVIDIA GPU?** Set `recording.encoder: libx264` (CPU), or `ffv1` for lossless video.
+- **`MilliCap.bat` does not start, or uses the wrong Python?** It uses the project's `.venv`/`venv`, else `python` on `PATH`, not conda. Activate your environment and run `python -m ui.app`.
+- **The game never sees F3, or the game needs F3?** While the desktop app is idle it holds the start key as a Windows hotkey, so other programs do not receive it. Choose other keys in the app's start/stop key menus (`input.start_key` / `stop_key` in `params.yaml` for the command line).
+- **Can a crash leave me without keyboard or mouse?** No. Input runs in its own process; a guard ends it after 1.5 s of silence and Windows restores normal input. Every stroke is forwarded, even during shutdown, so keys never stick, and the stop key always works. Details in the [guide](docs/USAGE.md#input-safety).
+- **What about anti-cheat?** Some anti-cheat systems block or flag the Interception driver; it is known not to work with Valorant (Vanguard) or FACEIT (CS2), but regular CS2 (VAC) works. See the [Disclaimer](#disclaimer).
+- **Does it add input latency?** About 1 ms when recording through Interception.
+- **A recording stopped by itself?** The reason is in the session's `session_summary.json` and `recorder.log`. Recording also stops when free disk space drops below `watchdog.min_free_disk_gb` (50 GB by default).
+- **Can I change the frame rate or action format later?** Yes. Recordings hold only raw, timestamped data; frame rate, latency offset and format are chosen at export. The tools give you aligned raw events to encode as JSONL, as one MCAP file (`tools.pack_session`), or in your own format.
+- **When should I calibrate again?** After changing the monitor, the refresh rate, fullscreen/windowed mode or G-Sync/FreeSync (see [Known limitations](#known-limitations)).
 
 ## Known limitations
 
-- Windows 10/11 only for recording (the offline tools and tests run anywhere).
+- Windows 10/11 only for recording (the offline tools and [tests](docs/USAGE.md#offline-tests) run anywhere).
 - Fullscreen/windowed mode and VRR (G-Sync/FreeSync) are not recorded, so a calibration made under another mode is not detected as a mismatch. Recalibrate after changing them.
-- The refresh rate is read when recording starts; moving the window to a monitor with another refresh rate mid-session is not noticed.
-- The calibration window runs uncapped and its log grows by roughly 100 MB per minute; use the cleanup button after analyzing.
+- The refresh rate is read once at start; moving to a monitor with another rate mid-session is not noticed.
+- The calibration window runs uncapped and logs about 100 MB per minute; clean up after analyzing.
 - A game that renders below the monitor's refresh rate can shift the offset by up to half a refresh period compared with an uncapped calibration (`calib_app --max-fps <fps>` measures that case).
 
 ## Roadmap
 
 - [ ] Long-session stability tests
-- [ ] Stable replay through Interception (currently experimental)
+- [ ] Support for recording more signals
+- [ ] Lossless replay of recorded input
 
 ## Acknowledgements
 
@@ -235,7 +216,7 @@ python -m tests.test_interceptor_safety  # fake driver: input is always forwarde
 
 ## Disclaimer
 
-MilliCap is a research tool, provided "as is" without warranty of any kind (see [LICENSE](LICENSE)). By using it you accept the following:
+MilliCap is a research tool, provided "as is" without warranty (see [LICENSE](LICENSE)). By using it you accept:
 
 - **It records everything you type.** While a session runs, every key press is logged, including keys typed into other windows (the focus log marks them, and the export skips them, but the raw log keeps them). Do not enter passwords or other private information while recording, and review a session before sharing it.
 - **Only record with consent.** If someone else uses the computer or appears on screen, get their permission first. You are responsible for complying with the privacy and data-protection laws that apply to you.
