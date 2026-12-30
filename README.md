@@ -2,9 +2,9 @@
 
 # MilliCap
 
-**Millisecond-synchronized keyboard, mouse and screen recording on Windows.**
+**A Windows screen recorder for imitation learning and gameplay data collection.**
 
-Record what a person sees and every input they make on one clock, then turn it into training data for imitation learning, world models and other agent research.
+Record gameplay or desktop demonstrations with video, keyboard events and raw mouse input on one clock with millisecond timing. Export frame-aligned actions as JSONL for behavioral cloning, world models and computer-use agents.
 
 [![Release](https://img.shields.io/github/v/release/EriciusX/MilliCap)](https://github.com/EriciusX/MilliCap/releases/latest)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
@@ -25,7 +25,9 @@ Record what a person sees and every input they make on one clock, then turn it i
 
 ## Why MilliCap
 
-A key press or mouse movement usually lands between two video frames. Most gameplay recorders store screen and input on separate clocks, or round every input to the nearest frame, and never measure how far the two drift apart. That is fine for slow tasks but not for games where timing windows are about one frame wide (rhythm games, shooters, platformers).
+A player can press and release a key between two video frames. Sampling the keyboard state once per frame can miss the entire tap. MilliCap keeps both events and their timestamps, so you can recover the order and timing of actions within each frame.
+
+For example, when building a dataset from a first-person game, you can sum mouse movements per frame to train a camera controller or keep each movement's timestamp for a finer-grained policy. You can do either with the same recording.
 
 MilliCap was built for this case:
 
